@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>{{ settings.name_site if settings else "Название сайта" }}</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 720px; margin: 40px auto; line-height:1.5; }
+    .logo { max-width: 200px; margin-bottom: 20px; }
+    .contacts { margin-top: 20px; }
+  </style>
+</head>
+<body>
+  {% if settings and settings.logo_site %}
+    <img src="{{ settings.logo_site.url }}" alt="Логотип" class="logo">
+  {% else %}
+    <div class="logo">
+      <svg width="200" height="60" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Логотип">
+        <rect width="200" height="60" fill="#eee"/>
+        <text x="12" y="38" font-size="20" font-family="Arial" fill="#333">Cleaning KIKI</text>
+      </svg>
+    </div>
+  {% endif %}
+
+  <h1>{{ settings.name_site if settings else "Cleaning KIKI" }}</h1>
+
+  <p>{{ settings.description_site if settings else "Профессиональная клининговая компания. Уборка домов, офисов и помещений любого уровня сложности." }}</p>
+
+  <div class="contacts">
+    <p>Телефон: {{ settings.number_site if settings else "+996 555 123 456" }}</p>
+    <p>Email: {{ settings.email_site if settings else "info@cleaningkiki.kg" }}</p>
+    <p>Адрес: {{ settings.locate if settings else "г. Ош, ул. Ленина, 123" }}</p>
+  </div>
+</body>
+</html>
